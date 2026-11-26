@@ -2,6 +2,8 @@
 
 在浏览器中检查 Anthropic Messages SSE 录制的生命周期，定位首个已覆盖的违例，再用固定假数据生成可复验的合成见证。适合需要把事件顺序问题写入 issue 或回归测试的 SDK、网关和前端维护者。
 
+[打开 GitHub Pages 演示](https://fightjs.github.io/sse-witness/)
+
 ![Chromium 中的不同消息 ID 重入示例](docs/chromium.png)
 
 ## 快速开始

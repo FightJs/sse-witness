@@ -1,0 +1,4 @@
+Two different message_start IDs before message_stop? SSE Witness flags the second start (line 4 in the demo) and builds a synthetic TypeScript regression test. Your recording stays in the browser.
+
+Demo: https://fightjs.github.io/sse-witness/
+Code: https://github.com/FightJs/sse-witness
