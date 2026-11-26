@@ -1,0 +1,39 @@
+{
+  "version": "anthropic-messages/2023-06-01/witness-v1",
+  "rule": "MESSAGE_REENTRY",
+  "relation": "different-id",
+  "events": [
+    {
+      "type": "message_start",
+      "message": {
+        "id": "msg_0",
+        "type": "message",
+        "role": "assistant",
+        "model": "example-model",
+        "content": [],
+        "stop_reason": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 1,
+          "output_tokens": 0
+        }
+      }
+    },
+    {
+      "type": "message_start",
+      "message": {
+        "id": "msg_1",
+        "type": "message",
+        "role": "assistant",
+        "model": "example-model",
+        "content": [],
+        "stop_reason": null,
+        "stop_sequence": null,
+        "usage": {
+          "input_tokens": 1,
+          "output_tokens": 0
+        }
+      }
+    }
+  ]
+}

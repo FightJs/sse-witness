@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="在浏览器里审阅 Anthropic Messages SSE 录制，并生成可复验的合成见证。">
+    <title>SSE 错误见证</title>
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-inner">
+        <span class="brand"><span aria-hidden="true">↳</span> SSE Witness</span>
+        <span class="local">仅在本机处理</span>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="intro">
+        <h1>SSE 错误见证生成器</h1>
+        <p>定位 Anthropic Messages 流的首个生命周期错误，生成可分享的合成回归样例。</p>
+      </div>
+      <div class="workspace">
+        <section class="panel input-panel" aria-labelledby="recording-heading">
+          <h2 id="recording-heading">SSE 录制</h2>
+          <form id="analyze">
+            <div class="sources">
+              <div class="example-field">
+                <label for="examples">载入示例</label>
+                <select id="examples"></select>
+              </div>
+              <button type="button" id="open-file">导入文件</button>
+              <input type="file" id="file" accept=".sse,.txt,.log,text/plain,text/event-stream" hidden>
+            </div>
+            <label class="editor-label" for="recording">录制文本</label>
+            <textarea id="recording" spellcheck="false" placeholder="粘贴 SSE 事件流，或导入本地录制文件"></textarea>
+            <label class="check"><input id="complete" type="checkbox" aria-describedby="boundary"> 我确认录制覆盖完整的响应</label>
+            <p class="hint" id="boundary">用于判断 EOF 处是否缺少 message_stop。上限 10 MB / 20,000 个事件。</p>
+            <button class="primary" type="submit">分析录制</button>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="result-heading">
+          <h2 id="result-heading">分析结果</h2>
+          <div id="finding" role="status" aria-live="polite"></div>
+          <div id="trace" hidden>
+            <div class="timeline-header"><h3>事件时间线</h3><span id="count"></span></div>
+            <ol id="timeline" aria-label="事件时间线"></ol>
+            <nav id="pagination" aria-label="时间线分页" hidden>
+              <button id="previous">上一页</button>
+              <span id="page"></span>
+              <button id="next">下一页</button>
+            </nav>
+          </div>
+          <section id="export" aria-labelledby="export-heading" hidden>
+            <h3 id="export-heading">下载合成见证</h3>
+            <p class="hint">固定假数据已通过同一规则复验。三个文件都可以单独使用。</p>
+            <div class="downloads">
+              <button data-format="json">JSON fixture</button>
+              <button data-format="html">离线 HTML</button>
+              <button data-format="ts">TypeScript 测试</button>
+            </div>
+          </section>
+        </section>
+      </div>
+      <footer><a href="https://platform.claude.com/docs/en/build-with-claude/streaming">Anthropic 流式事件文档</a><span>规则集 witness-v1 · 2023-06-01</span></footer>
+    </main>
+    <script type="module" src="/app.ts"></script>
+  </body>
+</html>
